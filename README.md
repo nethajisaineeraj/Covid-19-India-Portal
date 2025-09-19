@@ -1,23 +1,43 @@
-# Covid-19 India Portal
+# 🦠 Covid-19 India Portal
 
-Given two files `app.js` and a database file `covid19IndiaPortal.db` consisting of three tables `state`, `district` and `user`.
+A RESTful API built with **Node.js**, **Express.js**, and **SQLite** to manage Covid-19 statistics across states and districts in India.  
+This project includes **🔐 JWT authentication** for secure access and provides endpoints to perform CRUD operations on the `state` and `district` tables.
 
-Write APIs to perform operations on the tables `state`, `district` only after authentication of the user.
+---
 
-The columns of the tables are given below,
+# 📌 Tech Stack
 
-**State Table**
+- ⚡ **Node.js**  
+- 🚀 **Express.js**  
+- 🗄️ **SQLite**  
+- 🔑 **JWT Authentication**
 
-| Columns    | Type    |
-| ---------- | ------- |
-| state_id   | INTEGER |
-| state_name | TEXT    |
-| population | INTEGER |
+---
 
-**District Table**
+## 📂 Project Structure
 
-| Columns       | Type    |
-| ------------- | ------- |
+- 🗃️ **Database**: `covid19IndiaPortal.db`  
+  - Tables: `state`, `district`, `user`  
+
+- 💻 **Server**: `app.js`  
+  - Exposes API endpoints to interact with the database  
+
+---
+
+## 🗄️ Database Schema
+
+### **📍 State Table**
+
+| Column      | Type    |
+|-------------|---------|
+| state_id    | INTEGER |
+| state_name  | TEXT    |
+| population  | INTEGER |
+
+### **🏙️ District Table**
+
+| Column        | Type    |
+|---------------|---------|
 | district_id   | INTEGER |
 | district_name | TEXT    |
 | state_id      | INTEGER |
@@ -26,138 +46,85 @@ The columns of the tables are given below,
 | active        | INTEGER |
 | deaths        | INTEGER |
 
-You can use your previous code if required.
+---
 
-#### Sample Valid User Credentials
+## 🔑 Authentication
 
-```
+Authentication is handled using **JWT (JSON Web Tokens)**.  
+- A user must first log in using valid credentials to receive a token.  
+- This token must be passed in the **Authorization header** for subsequent requests.  
+
+### ⚠️ Error Handling
+
+- ❌ Missing or invalid token:  
+  - Status Code: `401`  
+  - Response: `"Invalid JWT Token"`
+
+#### ✅ Sample Valid User Credentials
+
+```json
 {
   "username": "christopher_phillips",
   "password": "christy@123"
 }
 ```
 
-### API 1
+---
 
-#### Path: `/login/`
+## 🚀 API Endpoints
 
-#### Method: `POST`
+### 🔹 API 1: Login
+
+- **Path**: `/login/`  
+- **Method**: `POST`
 
 **Request**
-
-```
+```json
 {
   "username": "christopher_phillips",
   "password": "christy@123"
 }
 ```
 
-- **Scenario 1**
+**Responses**
 
-  - **Description**:
+- Invalid User → `400` → `"Invalid user"`  
+- Invalid Password → `400` → `"Invalid password"`  
+- Success → Returns JWT Token  
 
-    If an unregistered user tries to login
-
-  - **Response**
-    - **Status code**
-      ```
-      400
-      ```
-    - **Body**
-      ```
-      Invalid user
-      ```
-
-- **Scenario 2**
-
-  - **Description**:
-
-    If the user provides an incorrect password
-
-  - **Response**
-    - **Status code**
-      ```
-      400
-      ```
-    - **Body**
-      ```
-      Invalid password
-      ```
-
-- **Scenario 3**
-
-  - **Description**:
-
-    Successful login of the user
-
-  - **Response**
-
-    Return the JWT Token
-
-    ```
-    {
-      "jwtToken": "ak2284ns8Di32......"
-    }
-    ```
-
-### Authentication with Token
-
-- **Scenario 1**
-
-  - **Description**:
-
-    If the token is not provided by the user or an invalid token
-
-  - **Response**
-    - **Status code**
-      ```
-      401
-      ```
-    - **Body**
-      ```
-      Invalid JWT Token
-      ```
-
-- **Scenario 2**
-  After successful verification of token proceed to next middleware or handler
-
-### API 2
-
-#### Path: `/states/`
-
-#### Method: `GET`
-
-#### Description:
-
-Returns a list of all states in the state table
-
-#### Response
-
+```json
+{
+  "jwtToken": "ak2284ns8Di32......"
+}
 ```
+
+---
+
+### 🔹 API 2: Get All States
+
+- **Path**: `/states/`  
+- **Method**: `GET`
+
+**Response**
+```json
 [
   {
     "stateId": 1,
     "stateName": "Andaman and Nicobar Islands",
     "population": 380581
-  },
-
-  ...
+  }
 ]
 ```
 
-### API 3
+---
 
-#### Path: `/states/:stateId/`
+### 🔹 API 3: Get State by ID
 
-#### Method: `GET`
+- **Path**: `/states/:stateId/`  
+- **Method**: `GET`
 
-#### Description:
-
-Returns a state based on the state ID
-
-#### Response
-
-```
+**Response**
+```json
 {
   "stateId": 8,
   "stateName": "Delhi",
@@ -165,19 +132,15 @@ Returns a state based on the state ID
 }
 ```
 
-### API 4
+---
 
-#### Path: `/districts/`
+### 🔹 API 4: Add a District
 
-#### Method: `POST`
+- **Path**: `/districts/`  
+- **Method**: `POST`
 
-#### Description:
-
-Create a district in the district table, `district_id` is auto-incremented
-
-#### Request
-
-```
+**Request**
+```json
 {
   "districtName": "Bagalkot",
   "stateId": 3,
@@ -188,25 +151,20 @@ Create a district in the district table, `district_id` is auto-incremented
 }
 ```
 
-#### Response
-
+**Response**
 ```
 District Successfully Added
 ```
 
-### API 5
+---
 
-#### Path: `/districts/:districtId/`
+### 🔹 API 5: Get District by ID
 
-#### Method: `GET`
+- **Path**: `/districts/:districtId/`  
+- **Method**: `GET`
 
-#### Description:
-
-Returns a district based on the district ID
-
-#### Response
-
-```
+**Response**
+```json
 {
   "districtId": 322,
   "districtName": "Palakkad",
@@ -218,36 +176,27 @@ Returns a district based on the district ID
 }
 ```
 
-### API 6
+---
 
-#### Path: `/districts/:districtId/`
+### 🔹 API 6: Delete District
 
-#### Method: `DELETE`
+- **Path**: `/districts/:districtId/`  
+- **Method**: `DELETE`
 
-#### Description:
-
-Deletes a district from the district table based on the district ID
-
-#### Response
-
+**Response**
 ```
 District Removed
-
 ```
 
-### API 7
+---
 
-#### Path: `/districts/:districtId/`
+### 🔹 API 7: Update District
 
-#### Method: `PUT`
+- **Path**: `/districts/:districtId/`  
+- **Method**: `PUT`
 
-#### Description:
-
-Updates the details of a specific district based on the district ID
-
-#### Request
-
-```
+**Request**
+```json
 {
   "districtName": "Nadia",
   "stateId": 3,
@@ -258,40 +207,57 @@ Updates the details of a specific district based on the district ID
 }
 ```
 
-#### Response
-
+**Response**
 ```
-
 District Details Updated
-
 ```
 
-### API 8
+---
 
-#### Path: `/states/:stateId/stats/`
+### 🔹 API 8: Get State Statistics
 
-#### Method: `GET`
+- **Path**: `/states/:stateId/stats/`  
+- **Method**: `GET`
 
-#### Description:
-
-Returns the statistics of total cases, cured, active, deaths of a specific state based on state ID
-
-#### Response
-
-```
+**Response**
+```json
 {
   "totalCases": 724355,
   "totalCured": 615324,
   "totalActive": 99254,
   "totalDeaths": 9777
 }
-
 ```
 
-<br/>
+---
 
-Use `npm install` to install the packages.
+## ⚙️ Installation & Setup
 
-**Export the express instance using the default export syntax.**
+1. **Clone the repository**
+```bash
+git clone https://github.com/nethajisaineeraj/Social-Media-Backend-API.git
+cd twitter-clone-backend
+```
 
-**Use Common JS module syntax.**
+2. **Install dependencies**
+```bash
+npm install
+```
+
+3. **Start the server**
+```bash
+node app.js
+```
+
+4. **Server will run on**
+```bash
+http://localhost:3000
+```
+
+---
+
+## 🧑‍💻 Author  
+
+**👤 Sai Neeraj Mahanthi**  
+
+- GitHub: [nethajisaineeraj](https://github.com/nethajisaineeraj)
