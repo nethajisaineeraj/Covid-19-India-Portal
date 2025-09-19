@@ -235,7 +235,7 @@ District Details Updated
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/nethajisaineeraj/Social-Media-Backend-API.git
+git clone https://github.com/nethajisaineeraj/Covid-19-India-Portal.git
 cd twitter-clone-backend
 ```
 
